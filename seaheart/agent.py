@@ -1,12 +1,16 @@
 import google.generativeai as genai
 import os
 import json
+from dotenv import load_dotenv
 
-# 1. Cấu hình API Key (Lấy tại: https://aistudio.google.com/)
-genai.configure(api_key="AIzaSyCeblvuNav2fbwfE0qYA1ghXAMu-i1D57A")
+# Cấu hình Gemini
+load_dotenv()
+api_key = os.getenv("GEMINI_API_KEY")
+genai.configure(api_key=api_key)
 for m in genai.list_models():
     if 'generateContent' in m.supported_generation_methods:
         print(m.name)
+
 # 2. Thiết lập "Linh hồn" cho Agent
 SYSTEM_INSTRUCTION = (
     "Bạn là một người bạn thân tên là 'Mây'. "
